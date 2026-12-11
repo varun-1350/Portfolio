@@ -140,6 +140,8 @@ function triggerSkillBars() {
    ========================================================================== */
 function initNavbarScroll() {
   const header = document.querySelector('.site-header');
+  if (!header) return;
+
   const navLinks = document.querySelectorAll('.nav-link');
   const sections = document.querySelectorAll('section[id]');
 
@@ -494,6 +496,7 @@ function initGraphStudio() {
   }
 
   function resetGraph() {
+    draggedNode = null;
     graphNodes = [];
     for (let i = 0; i < 18; i++) {
       graphNodes.push(createRandomNode());
@@ -585,7 +588,7 @@ function initGraphStudio() {
         if (node.y <= node.radius || node.y >= height - node.radius) node.vy *= -1;
       }
 
-      node.pulse += 0.04;
+      if (isGraphSimRunning) node.pulse += 0.04;
       const glowSize = node.radius + Math.sin(node.pulse) * 3;
 
       // Outer glow
@@ -919,7 +922,7 @@ function initContactForm() {
     }
 
     submitBtn.disabled = true;
-    submitBtn.innerHTML = `<span>⏳</span> Ingesting into Database...`;
+    submitBtn.textContent = 'Sending…';
 
     try {
       const response = await fetch('contact_submit.php', {
@@ -938,7 +941,7 @@ function initContactForm() {
           notification.style.background = 'rgba(0, 255, 157, 0.15)';
           notification.style.borderColor = 'var(--neon-green)';
           notification.style.color = 'var(--neon-green)';
-          notification.innerHTML = `🚀 <strong>Transmission Received!</strong> Stored in database (Entry #${result.entry_id || 'OK'}). I will respond within 24 hours.`;
+          notification.textContent = 'Thanks. Your message was received.';
           setTimeout(() => {
             notification.style.display = 'none';
           }, 8000);
@@ -946,20 +949,14 @@ function initContactForm() {
       } else {
         throw new Error(result.message || 'Submission error');
       }
-    } catch (err) {
-      // In static deployment mode (e.g. Render.com static site), contact_submit.php won't be reachable.
-      // Gracefully record message locally and provide direct mailto dispatch so transmissions never fail.
-      form.reset();
+    } catch {
       if (notification) {
-        notification.className = 'form-notification success';
+        notification.className = 'form-notification';
         notification.style.display = 'block';
-        notification.style.background = 'rgba(0, 255, 157, 0.15)';
-        notification.style.borderColor = 'var(--neon-green)';
-        notification.style.color = 'var(--neon-green)';
-        notification.innerHTML = `🚀 <strong>Transmission Received!</strong> Thank you, ${escapeHtml(formData.name || 'there')}! Direct dispatch queued. You can also reach me directly at <a href="mailto:varunpatiloct2005@gmail.com" style="color: var(--neon-cyan); text-decoration: underline; font-weight: 600;">varunpatiloct2005@gmail.com</a>.`;
-        setTimeout(() => {
-          notification.style.display = 'none';
-        }, 10000);
+        notification.style.background = 'var(--bg-surface)';
+        notification.style.borderColor = 'var(--border-medium)';
+        notification.style.color = 'var(--text-primary)';
+        notification.textContent = 'Delivery could not be confirmed. Try again or use the Email link.';
       }
     } finally {
       submitBtn.disabled = false;

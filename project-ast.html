@@ -10,38 +10,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/logo/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="portfolio.css">
 </head>
-<body>
-
-  <!-- Ambient Glowing Neon Background Lights -->
-  <div class="ambient-glow-orb ambient-orb-1" aria-hidden="true"></div>
-  <div class="ambient-glow-orb ambient-orb-3" aria-hidden="true"></div>
-  <div class="bg-grid-pattern" aria-hidden="true"></div>
-
-  <!-- Header with Panda Logo -->
-  <header class="site-header">
-    <div class="container nav-wrapper">
-      <a href="index.html" class="logo-brand" id="brandLogo">
-        <img src="assets/logo.jpg" alt="Varun Patil Logo" class="brand-logo-img">
-        <span class="logo-text">VARUN<span>.PATIL</span></span>
-      </a>
-
-      <ul class="nav-links">
-        <li><a href="index.html" class="nav-link">Home</a></li>
-        <li><a href="index.html#about" class="nav-link">About &amp; Resume</a></li>
-        <li><a href="index.html#projects" class="nav-link active">Projects</a></li>
-        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <div class="live-counter-pill" id="liveVisitorPill">
-          <span class="pulse-dot"></span>
-          <span>Visits: <strong id="liveVisitorCount">1,250</strong></span>
-          <span style="color: var(--border-medium);">|</span>
-          <span style="color: var(--text-muted);">Unique: <strong id="uniqueVisitorCount">482</strong></span>
-        </div>
-        <a href="index.html#contact" class="nav-cta-btn">Let's Connect</a>
-      </div>
+<body class="lab-page">
+  <header class="portfolio-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="index.html"><img src="assets/logo/logo.svg" alt="" width="36" height="36">Varun Patil</a>
+      <nav class="portfolio-nav" aria-label="Main navigation">
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#labs">Labs</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
     </div>
   </header>
 
@@ -49,14 +29,10 @@
     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
       <a href="index.html">Home</a>
       <span>/</span>
-      <a href="index.html#projects">Projects</a>
+      <a href="index.html#labs">Labs</a>
       <span>/</span>
       <span style="color: var(--text-primary);">Code Complexity &amp; AST Visualizer</span>
     </nav>
-
-    <a href="index.html#projects" class="btn-back-portfolio">
-      <span>←</span> Return to Projects Grid
-    </a>
 
     <div class="section-header" style="margin-bottom: 24px;">
       <div class="section-tag">// BACKEND INTER-PROCESS COMMUNICATION</div>
@@ -165,22 +141,22 @@
     <!-- Architecture & Security Specifications -->
     <section>
       <div class="section-tag">// COMPILER &amp; SECURITY INFRASTRUCTURE</div>
-      <h2 style="font-size: 1.6rem; margin-bottom: 20px;">Safe Subprocess Execution Architecture</h2>
+      <h2 style="font-size: 1.6rem; margin-bottom: 20px;">How the analyzer works</h2>
 
       <div class="architecture-notes-grid">
         <div class="architecture-card">
           <div class="arch-card-icon">🛡️</div>
           <h3 class="arch-card-title">Pure AST Parsing Without `eval()`</h3>
           <p class="arch-card-desc">
-            Zero execution danger: source payloads are strictly compiled into AST tokens via Python's standard library <code>ast.parse()</code> without ever invoking <code>exec()</code> or <code>eval()</code> on user logic.
+            Source code is parsed into a syntax tree via Python's standard library <code>ast.parse()</code> without ever invoking <code>exec()</code> or <code>eval()</code> on user logic.
           </p>
         </div>
 
         <div class="architecture-card">
           <div class="arch-card-icon">🔐</div>
-          <h3 class="arch-card-title">Sandboxed Shell Escaping</h3>
+          <h3 class="arch-card-title">Passing source to the analyzer</h3>
           <p class="arch-card-desc">
-            The PHP gateway isolates payloads in temporary files with randomized hashes (`uniqid()`), escaping system command boundaries with <code>escapeshellarg()</code>.
+            The PHP gateway writes source to a temporary file and passes the path to the Python analyzer.
           </p>
         </div>
 
@@ -197,9 +173,6 @@
 
   <footer class="site-footer" style="margin-top: 80px;">
     <div class="container footer-inner">
-      <div class="footer-copy">
-        &copy; 2026 Varun Patil. Crafted with Vanilla HTML5, CSS3, ES6+, PHP 8.x &amp; Python 3.12.
-      </div>
       <div class="footer-system-status">
         <a href="project-snippets.html" style="color: var(--neon-cyan); text-decoration: none;">Next: Code Snippet Manager →</a>
       </div>

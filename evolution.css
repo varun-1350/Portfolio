@@ -1,0 +1,31 @@
+.evolution-main { padding-block: 2.5rem 1rem; }
+.evolution-back { color: var(--portfolio-accent); text-underline-offset: .2em; }
+.evolution-main h1 { font-size: clamp(2.3rem, 6vw, 4rem); letter-spacing: -.05em; line-height: 1.1; margin-block: .75rem; }
+.evolution-intro, .evolution-main .portfolio-section p { max-width: 70ch; color: var(--text-secondary); }
+.evolution-settings { min-width: 0; margin-top: 1.65rem; padding: .65rem 1rem 1rem; border: 1px solid var(--border-subtle); border-radius: .7rem; }
+.evolution-settings legend { padding-inline: .35rem; font-weight: 650; }
+.evolution-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .75rem; }
+.evolution-controls .form-group { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+.settings-help { margin-top: .55rem; color: var(--text-muted); font-size: .875rem; }
+.tick-speed { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .75rem; margin-top: 1rem; }
+.tick-speed .form-label { margin: 0; }
+.tick-speed input { width: min(14rem, 100%); accent-color: var(--portfolio-accent); }
+.tick-speed output { min-width: 6rem; color: var(--text-secondary); font-size: .875rem; }
+.evolution-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 1.4rem 2rem; }
+.evolution-panel { display: grid; align-content: start; gap: .65rem; padding: clamp(.9rem, 3vw, 1.4rem); border-radius: .8rem; border: 1px solid var(--border-subtle); background: var(--bg-surface); }
+.evolution-panel h2 { font-size: 1.2rem; }
+.evolution-panel p, .trait-legend { font-size: .875rem; color: var(--text-secondary); }
+.population-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(1.05rem, 1fr)); align-content: start; gap: .3rem; min-height: 9rem; max-height: 18rem; overflow: auto; padding: .65rem; border: 1px solid var(--border-medium); border-radius: .55rem; background: var(--bg-deep); }
+.trait { display: inline-block; width: 100%; aspect-ratio: 1; }
+.trait.founder { border-radius: 50%; border: 2px solid #f0e6b8; background: #5d5126; }
+.trait.original { border-radius: 50%; background: #b8e6cf; }
+.trait.mutant { border-radius: 22%; background: var(--lineage-color, #d4a5f4); }
+.trait-legend { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+.trait-legend li { display: flex; align-items: center; gap: .4rem; }
+.trait-legend .trait { width: .75rem; }
+#frequency-chart { display: block; width: 100%; height: auto; background: var(--bg-deep); border-radius: .55rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 44rem) {
+  .evolution-panels { grid-template-columns: 1fr; }
+}

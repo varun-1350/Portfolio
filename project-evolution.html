@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Start with one creature and see how spawning, replication, mutation, and death shape its population.">
+  <title>Evolution Lab | Varun Patil</title>
+  <link rel="icon" href="assets/logo/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="evolution.css">
+  <script src="evolution.js" defer></script>
+</head>
+<body class="portfolio">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="portfolio-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="index.html"><img src="assets/logo/logo.svg" alt="" width="36" height="36">Varun Patil</a>
+      <nav class="portfolio-nav" aria-label="Main navigation">
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#labs">Labs</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap evolution-main">
+    <a class="evolution-back" href="index.html#labs">← Interactive labs</a>
+    <h1>Evolution Lab</h1>
+    <p class="evolution-intro">Set the first creature’s rates, then follow its descendants as they replicate and mutate.</p>
+
+    <fieldset id="founder-settings" class="evolution-settings" aria-describedby="settings-help">
+      <legend>First creature</legend>
+      <div class="evolution-controls">
+      <div class="form-group">
+        <label for="spawn" class="form-label">Spawn rate (%)</label>
+        <input id="spawn" class="form-input" type="number" min="0" max="100" step="0.1" value="1" required>
+      </div>
+      <div class="form-group">
+        <label for="mutation" class="form-label">Mutation rate (%)</label>
+        <input id="mutation" class="form-input" type="number" min="0" max="100" step="0.1" value="4" required>
+      </div>
+      <div class="form-group">
+        <label for="replication" class="form-label">Replication rate (%)</label>
+        <input id="replication" class="form-input" type="number" min="0" max="100" step="0.1" value="4" required>
+      </div>
+      <div class="form-group">
+        <label for="death" class="form-label">Death rate (%)</label>
+        <input id="death" class="form-input" type="number" min="0" max="100" step="0.1" value="2" required>
+      </div>
+      <div class="form-group">
+        <label for="population-limit" class="form-label">Max per species</label>
+        <input id="population-limit" class="form-input" type="number" min="1" max="5000" step="1" value="100" required>
+      </div>
+      </div>
+    </fieldset>
+    <p id="settings-help" class="settings-help">Set rates before the first tick. Reset to change them. Each species has its own copy of the limit.</p>
+    <div class="actions" role="group" aria-label="Playback">
+      <button class="portfolio-button" type="button" id="run">Run</button>
+      <button class="portfolio-button secondary" type="button" id="pause" disabled>Pause</button>
+      <button class="portfolio-button secondary" type="button" id="step">Step</button>
+      <button class="portfolio-button secondary" type="button" id="reset">Reset</button>
+    </div>
+    <div class="tick-speed">
+      <label for="tick-speed" class="form-label">Tick speed</label>
+      <input id="tick-speed" type="range" min="1" max="20" value="4" aria-describedby="tick-speed-value">
+      <output id="tick-speed-value" for="tick-speed">4 ticks/sec</output>
+    </div>
+
+    <div class="evolution-panels">
+      <section class="evolution-panel" aria-labelledby="population-title">
+        <h2 id="population-title">Population</h2>
+        <p id="population-summary">Tick 0 · 1 creature · 1 species</p>
+        <p id="species-summary">Largest species: 1 / 100</p>
+        <div id="population-grid" class="population-grid" aria-hidden="true"></div>
+        <p id="population-preview" hidden></p>
+        <ul class="trait-legend" aria-label="Creature colors">
+          <li><span class="trait founder" aria-hidden="true"></span> First creature</li>
+          <li><span class="trait original" aria-hidden="true"></span> Original color</li>
+          <li><span class="trait mutant" aria-hidden="true"></span> Mutated lineages</li>
+        </ul>
+        <p id="simulation-status" class="visually-hidden" role="status"></p>
+      </section>
+      <section class="evolution-panel" aria-labelledby="history-title">
+        <h2 id="history-title">Population over time</h2>
+        <ul class="trait-legend" aria-label="Chart legend">
+          <li><span class="trait original" aria-hidden="true"></span> Total (solid)</li>
+          <li><span class="trait mutant" aria-hidden="true"></span> Mutated lineages (dashed)</li>
+        </ul>
+        <canvas id="frequency-chart" width="720" height="360" role="img" aria-label="Recent total population and number of creatures from mutated lineages"></canvas>
+        <p id="history-summary">First creature alive · 0 creatures from mutated lineages</p>
+      </section>
+    </div>
+
+    <section class="portfolio-section" aria-labelledby="model-title">
+      <h2 id="model-title">How the model works</h2>
+      <p>Each tick, the first creature can spawn one original-color offspring. Every creature already alive can then replicate. The mutation rate is the chance that a replica starts a new color lineage. Offspring inherit mutation, replication, and death rates and can replicate starting on the next tick. Only the first creature can spawn. After births, each creature that was alive at the start of the tick has a chance to die.</p>
+      <p>Each color lineage counts as a species. At its limit, a species can still produce offspring through mutation because the offspring starts a new species.</p>
+    </section>
+    <noscript><p>Enable JavaScript to run the simulation.</p></noscript>
+  </main>
+</body>
+</html>
